@@ -99,13 +99,11 @@ class App:
     # Move the match view down by 1
     def handleMatchDownButton(self):
         self.currentMatchView = max(self.currentMatchView - 1, 1)
-        self.matchNumberVar.set(f'Match {self.currentMatchView}')
         self.update(newData=False)
 
     # Move the match view up by 1
     def handleMatchUpButton(self):
         self.currentMatchView += 1
-        self.matchNumberVar.set(f'Match {self.currentMatchView}')
         self.update(newData=False)
 
     # After a complete scouting sample is collected, update the UI
@@ -132,7 +130,7 @@ class App:
             # Automatically increment match if all 6 robots are scouted
             if robotsWithSampleCount == 6:
                 self.currentMatchView += 1
-                self.update()
+                self.gui.after(1000, self.update)
             
 
 App()
